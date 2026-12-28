@@ -5,6 +5,8 @@
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm --prefix backend run dev",
     "dev:web": "npm --prefix frontend run dev",
+    "prepreview": "npm run build",
+    "preview": "concurrently -k -n api,web -c blue,green \"npm --prefix backend start\" \"npm --prefix frontend run preview\"",
     "build": "npm run build:api && npm run build:web",
     "build:api": "npm --prefix backend run build",
     "build:web": "npm --prefix frontend run build",

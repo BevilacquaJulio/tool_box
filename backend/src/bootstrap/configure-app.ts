@@ -18,6 +18,11 @@ export function configureApp(app: INestApplication): void {
   const corsOrigin = configService.get('CORS_ORIGIN', { infer: true });
   const jsonBodyLimit = configService.get('JSON_BODY_LIMIT', { infer: true });
 
+  // Em produção, o único caminho público é Traefik → Nginx → API.
+  if (nodeEnv === 'production') {
+    app.getHttpAdapter().getInstance().set('trust proxy', 2);
+  }
+
   app.use(
     helmet({
       contentSecurityPolicy: false,

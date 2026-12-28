@@ -8,7 +8,6 @@ import { InternalApiKeyGuard } from './common/guards/internal-api-key.guard';
 import { validateEnv, type EnvConfig } from './config/env.validation';
 import { DbVerifyModule } from './modules/db-verify/db-verify.module';
 import { HealthModule } from './modules/health/health.module';
-import { MediaExtractModule } from './modules/media-extract/media-extract.module';
 
 @Module({
   imports: [
@@ -68,7 +67,6 @@ import { MediaExtractModule } from './modules/media-extract/media-extract.module
     }),
     HealthModule,
     DbVerifyModule,
-    MediaExtractModule,
   ],
   providers: [
     {
