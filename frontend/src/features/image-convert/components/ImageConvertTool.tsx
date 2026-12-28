@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DownloadSimple, Image, Plus, Swap, Trash, UploadSimple } from '@phosphor-icons/react';
+import { DownloadSimple, Plus, Swap, Trash, UploadSimple } from '@phosphor-icons/react';
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { AnimatedSelect } from '../../../components/AnimatedSelect';
 import { Button } from '../../../components/Button';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel, ToolResult } from '../../../components/PageShell';
 import { ProgressBar } from '../../../components/ProgressBar';
 import { TOOL_GRID_CLASS } from '../../../layout/content';
 import { getErrorMessage } from '../../../lib/errors';
@@ -595,9 +595,11 @@ export function ImageConvertTool({
     }
   }
 
+  const hasResults = Boolean(result || activeError || convertMutation.isPending);
+
   return (
-    <div className={TOOL_GRID_CLASS}>
-      <StudioPanel title="Arquivos de imagem">
+    <div className={hasResults ? TOOL_GRID_CLASS : 'tool-input'}>
+      <StudioPanel>
         <form className="space-y-5" onSubmit={handleSubmit(onConvert)}>
           <div className="space-y-3">
             {selection.mode === 'none' && !isLoadingSelection && (
@@ -617,12 +619,9 @@ export function ImageConvertTool({
                   <UploadSimple size={20} weight="duotone" aria-hidden="true" />
                 </span>
                 <span className="pointer-events-none mt-3 text-sm font-semibold text-[var(--ink)]">
-                  Arraste arquivos ou clique para selecionar
+                  Arraste ou selecione arquivos
                 </span>
-                <span className="pointer-events-none mt-1 max-w-sm text-xs leading-relaxed text-[var(--ink-muted)]">
-                  PNG, JPG, WebP, AVIF, BMP, GIF, SVG, HEIC/HEIF e câmeras RAW — PDF e documentos
-                  alternam o modo automaticamente
-                </span>
+                <span className="pointer-events-none mt-1 text-xs text-[var(--ink-muted)]">PNG, JPG, WebP, HEIC, RAW e mais</span>
               </label>
             )}
 
@@ -699,17 +698,9 @@ export function ImageConvertTool({
         </form>
       </StudioPanel>
 
-      <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
-        <StudioPanel title="Arquivo convertido">
+      {hasResults && (
+        <ToolResult title={result ? 'Arquivo convertido' : 'Conversão'}>
           <div className="space-y-4">
-            {!result && !activeError && !convertMutation.isPending && (
-              <StudioEmptyState
-                icon={Image}
-                title="Sem conversão processada"
-                description="Importe uma ou várias imagens ao lado e escolha o formato final para baixar."
-              />
-            )}
-
             {progress && convertMutation.isPending && (
               <ProgressBar value={progress.value} label={progress.label} />
             )}
@@ -719,8 +710,8 @@ export function ImageConvertTool({
             {result?.type === 'single' && <SingleResultPanel result={result} />}
             {result?.type === 'batch' && <BatchResultPanel result={result} />}
           </div>
-        </StudioPanel>
-      </div>
+        </ToolResult>
+      )}
     </div>
   );
 }

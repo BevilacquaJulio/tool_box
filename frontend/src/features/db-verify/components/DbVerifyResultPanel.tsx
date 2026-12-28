@@ -91,7 +91,7 @@ export function DbVerifyResultPanel({ result }: { result: DbVerifyResult }) {
         {result.success && result.metadata && (
           <div className="space-y-2">
             <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-              Telemetria do servidor
+              Dados do servidor
             </h3>
             <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
               <MetadataItem label="Versão" value={result.metadata.serverVersion} />

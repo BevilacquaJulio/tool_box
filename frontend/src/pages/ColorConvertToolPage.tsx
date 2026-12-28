@@ -3,10 +3,7 @@ import { ColorConvertTool } from '../features/color-convert/components/ColorConv
 
 export function ColorConvertToolPage() {
   return (
-    <ToolPageLayout
-      title="Laboratório de cores"
-      description="Converta valores cromáticos, confira contraste WCAG em fundos claro e escuro, gere paletas harmônicas e monte degradês CSS/Tailwind."
-    >
+    <ToolPageLayout>
       <ColorConvertTool />
     </ToolPageLayout>
   );

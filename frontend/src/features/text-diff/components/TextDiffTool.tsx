@@ -129,7 +129,7 @@ export function TextDiffTool() {
                       leftFileInputRef.current.value = '';
                     }
                   }}
-                  placeholder="Cole ou importe o texto/código de referência..."
+                  placeholder="Cole o texto original"
                 />
               )}
             />
@@ -163,7 +163,7 @@ export function TextDiffTool() {
                       rightFileInputRef.current.value = '';
                     }
                   }}
-                  placeholder="Cole ou importe a versão alterada..."
+                  placeholder="Cole o texto alterado"
                 />
               )}
             />
@@ -194,7 +194,7 @@ export function TextDiffTool() {
                 className="size-4 rounded"
                 {...register('ignoreLineBreaks')}
               />
-              Normalizar CRLF/LF
+              Uniformizar quebras de linha
             </label>
 
             <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)]">
@@ -215,7 +215,7 @@ export function TextDiffTool() {
               onClick={handleSwapSides}
             >
               <ArrowsLeftRight size={15} aria-hidden="true" />
-              Inverter A ↔ B
+              Inverter textos
             </Button>
 
             <Button
@@ -234,7 +234,7 @@ export function TextDiffTool() {
 
       {result && (
         <StudioPanel
-          title="Resultado da comparação"
+          title="Diferenças"
           badge={
             !result.identical ? (
               <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">

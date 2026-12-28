@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DownloadSimple, File, Plus, Swap, Trash, UploadSimple } from '@phosphor-icons/react';
+import { DownloadSimple, Plus, Swap, Trash, UploadSimple } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { AnimatedSelect } from '../../../components/AnimatedSelect';
 import { Button } from '../../../components/Button';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel, ToolResult } from '../../../components/PageShell';
 import { ProgressBar } from '../../../components/ProgressBar';
 import { TOOL_GRID_CLASS } from '../../../layout/content';
 import {
@@ -594,9 +594,11 @@ export function DocumentConvertTool({
     }
   }
 
+  const hasResults = Boolean(result || activeError || convertMutation.isPending);
+
   return (
-    <div className={TOOL_GRID_CLASS}>
-      <StudioPanel title="Arquivos de documento">
+    <div className={hasResults ? TOOL_GRID_CLASS : 'tool-input'}>
+      <StudioPanel>
         <form className="space-y-5" onSubmit={handleSubmit(onConvert)}>
           <div className="space-y-3">
             {selection.mode === 'none' && !isLoadingSelection && (
@@ -616,12 +618,9 @@ export function DocumentConvertTool({
                   <UploadSimple size={20} weight="duotone" aria-hidden="true" />
                 </span>
                 <span className="pointer-events-none mt-3 text-sm font-semibold text-[var(--ink)]">
-                  Arraste arquivos ou clique para selecionar
+                  Arraste ou selecione arquivos
                 </span>
-                <span className="pointer-events-none mt-1 max-w-sm text-xs leading-relaxed text-[var(--ink-muted)]">
-                  PDF, Word (.docx), ODT, RTF, TXT, Markdown, HTML, XLSX/XLS/ODS, CSV/TSV, JSON e
-                  XML — imagens alternam o modo automaticamente
-                </span>
+                <span className="pointer-events-none mt-1 text-xs text-[var(--ink-muted)]">PDF, Word, Excel, CSV e mais</span>
               </label>
             )}
 
@@ -701,17 +700,9 @@ export function DocumentConvertTool({
         </form>
       </StudioPanel>
 
-      <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
-        <StudioPanel title="Arquivo convertido">
+      {hasResults && (
+        <ToolResult title={result ? 'Arquivo convertido' : 'Conversão'}>
           <div className="space-y-4">
-            {!result && !activeError && !convertMutation.isPending && (
-              <StudioEmptyState
-                icon={File}
-                title="Sem conversão processada"
-                description="Importe documentos ou planilhas ao lado e selecione o formato desejado para gerar o arquivo."
-              />
-            )}
-
             {progress && convertMutation.isPending && (
               <ProgressBar value={progress.value} label={progress.label} />
             )}
@@ -720,8 +711,8 @@ export function DocumentConvertTool({
 
             {result && <ResultPanel result={result} />}
           </div>
-        </StudioPanel>
-      </div>
+        </ToolResult>
+      )}
     </div>
   );
 }

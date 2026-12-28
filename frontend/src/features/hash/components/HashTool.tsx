@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { Button } from '../../../components/Button';
 import { CopyField } from '../../../components/CopyField';
 import { Textarea } from '../../../components/Input';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel, ToolResult } from '../../../components/PageShell';
 import { PasswordInput } from '../../../components/PasswordInput';
 import { TOOL_GRID_CLASS } from '../../../layout/content';
 import { getErrorMessage } from '../../../lib/errors';
@@ -198,9 +198,9 @@ export function HashTool() {
   }
 
   return (
-    <div className={TOOL_GRID_CLASS}>
+    <div className={hasResults ? TOOL_GRID_CLASS : 'tool-input'}>
       <StudioPanel
-        title="Entrada"
+        title="Hash"
         actions={
           <>
             <Button type="button" variant="ghost" size="sm" onClick={() => void handleFillExample()}>
@@ -219,7 +219,6 @@ export function HashTool() {
         <form className="space-y-5" onSubmit={handleSubmit(onGenerate)}>
           <Textarea
             label="Hash de referência"
-            hint="Suporta bcrypt ($2a$/$2b$/$2y$), Argon2, scrypt, PBKDF2, phpass, MySQL, MD5, SHA e outros."
             placeholder={EXAMPLE_HASH}
             error={errors.referenceHash?.message}
             spellCheck={false}
@@ -240,9 +239,8 @@ export function HashTool() {
 
           <div className="border-t border-[var(--border-subtle)] pt-5">
             <PasswordInput
-              label="Senha para gerar novo hash"
-              hint="Usa exatamente o algoritmo e os parâmetros de custo detectados no hash acima."
-              placeholder="Digite a senha de teste..."
+              label="Nova senha"
+              placeholder="Digite uma senha"
               error={errors.password?.message}
               {...register('password')}
             />
@@ -259,17 +257,9 @@ export function HashTool() {
         </form>
       </StudioPanel>
 
-      <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
-        <StudioPanel title="Inspeção e resultado">
+      {hasResults && (
+        <ToolResult title="Resultado">
           <div className="space-y-4">
-            {!hasResults && (
-              <StudioEmptyState
-                icon={Fingerprint}
-                title="Aguardando hash"
-                description="Cole um hash existente para inspecionar o algoritmo e os parâmetros ou gere um novo hash compatível."
-              />
-            )}
-
             {activeError && <StudioAlert variant="error">{activeError}</StudioAlert>}
 
             {identification && <IdentificationCard identification={identification} />}
@@ -288,8 +278,8 @@ export function HashTool() {
               </div>
             )}
           </div>
-        </StudioPanel>
-      </div>
+        </ToolResult>
+      )}
     </div>
   );
 }

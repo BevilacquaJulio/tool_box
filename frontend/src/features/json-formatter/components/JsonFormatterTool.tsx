@@ -1,5 +1,4 @@
 import {
-  BracketsCurly,
   DownloadSimple,
   Eraser,
   File,
@@ -12,7 +11,7 @@ import { AnimatedSelect } from '../../../components/AnimatedSelect';
 import { Button } from '../../../components/Button';
 import { CopyField } from '../../../components/CopyField';
 import { Textarea } from '../../../components/Input';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel, ToolResult } from '../../../components/PageShell';
 import { TOOL_GRID_CLASS } from '../../../layout/content';
 import { formatFileSize } from '../../../lib/image-convert';
 import {
@@ -134,9 +133,9 @@ export function JsonFormatterTool() {
   }
 
   return (
-    <div className={TOOL_GRID_CLASS}>
+    <div className={hasResults ? TOOL_GRID_CLASS : 'tool-input'}>
       <StudioPanel
-        title="Entrada"
+        title="Dados"
         badge={
           text ? (
             <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
@@ -187,11 +186,10 @@ export function JsonFormatterTool() {
           )}
 
           <Textarea
-            label="Dados estruturados"
-            hint="Aceita JSON, YAML, XML ou CSV com detecção automática de formato."
+            label="JSON, YAML, XML ou CSV"
             placeholder={'{\n  "chave": "valor"\n}'}
             spellCheck={false}
-            className="min-h-60"
+            className="min-h-44"
             {...register('text')}
           />
 
@@ -222,7 +220,7 @@ export function JsonFormatterTool() {
             <span className="block text-xs font-medium text-[var(--ink-secondary)]">
               Operações rápidas
             </span>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
               {ACTION_BUTTONS.map((item) => (
                 <Button
                   key={item.action}
@@ -244,8 +242,7 @@ export function JsonFormatterTool() {
               control={control}
               render={({ field }) => (
                 <AnimatedSelect
-                  label="Converter para outro formato"
-                  hint="CSV requer objeto plano ou lista de objetos tabulares."
+                  label="Formato de saída"
                   options={DATA_FORMATS.map((format) => ({
                     value: format.value,
                     label: format.label,
@@ -270,8 +267,8 @@ export function JsonFormatterTool() {
         </form>
       </StudioPanel>
 
-      <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
-        <StudioPanel
+      {hasResults && (
+        <ToolResult
           title="Resultado"
           badge={
             result?.ok ? (
@@ -282,14 +279,6 @@ export function JsonFormatterTool() {
           }
         >
           <div className="space-y-4">
-            {!hasResults && (
-              <StudioEmptyState
-                icon={BracketsCurly}
-                title="Sem saída ainda"
-                description="Cole ou importe JSON, YAML, XML ou CSV e execute uma operação para inspecionar o resultado."
-              />
-            )}
-
             {result && !result.ok && (
               <StudioAlert variant="error" title="Erro de sintaxe">
                 <p>{result.error}</p>
@@ -335,8 +324,8 @@ export function JsonFormatterTool() {
               </div>
             )}
           </div>
-        </StudioPanel>
-      </div>
+        </ToolResult>
+      )}
     </div>
   );
 }
