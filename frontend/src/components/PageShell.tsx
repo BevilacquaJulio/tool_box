@@ -1,12 +1,5 @@
 import type { ReactNode } from 'react';
-import {
-  CheckCircle,
-  Info,
-  PlugsConnected,
-  ShieldCheck,
-  WarningCircle,
-  type Icon,
-} from '@phosphor-icons/react';
+import { CheckCircle, Info, WarningCircle, SquaresFour, type Icon } from '@phosphor-icons/react';
 import { useLocation } from 'react-router-dom';
 import { tools } from '../config/tools';
 
@@ -61,9 +54,7 @@ export function StudioPanel({
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5">
             {title && (
-              <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink-secondary)]">
-                {title}
-              </h2>
+              <h2 className="text-sm font-semibold tracking-tight text-[var(--ink)]">{title}</h2>
             )}
             {badge}
             {subtitle && (
@@ -75,29 +66,15 @@ export function StudioPanel({
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={`p-4 sm:p-5 ${bodyClassName}`}>{children}</div>
+      <div className={`p-4 sm:p-6 ${bodyClassName}`}>{children}</div>
     </section>
   );
 }
 
-type StudioEmptyStateProps = {
-  icon?: Icon;
-  title: string;
-  description: string;
-};
-
-export function StudioEmptyState({ icon: Icon, title, description }: StudioEmptyStateProps) {
+export function ToolResult(props: StudioPanelProps) {
   return (
-    <div className="flex min-h-[14rem] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)]/65 px-5 py-8 text-center">
-      {Icon && (
-        <span className="mb-3 inline-flex size-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--accent)]">
-          <Icon size={20} weight="duotone" aria-hidden="true" />
-        </span>
-      )}
-      <p className="text-sm font-semibold text-[var(--ink)]">{title}</p>
-      <p className="mt-1 max-w-[34ch] text-xs leading-relaxed text-[var(--ink-muted)]">
-        {description}
-      </p>
+    <div className="tool-result min-w-0 lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
+      <StudioPanel {...props} />
     </div>
   );
 }
@@ -140,64 +117,34 @@ export function StudioAlert({ variant = 'info', title, children }: StudioAlertPr
   );
 }
 
-type ToolPageLayoutProps = {
+type ToolHeadingProps = {
   title: string;
-  description: string;
-  children: ReactNode;
+  icon?: Icon;
+  children?: ReactNode;
 };
 
-export function ToolPageLayout({ title, description, children }: ToolPageLayoutProps) {
-  const location = useLocation();
-  const tool = tools.find((item) => item.path === location.pathname);
-  const Icon = tool?.icon;
-  const isHybrid = tool?.processing === 'hybrid';
-
+export function ToolHeading({ title, icon: Icon = SquaresFour, children }: ToolHeadingProps) {
   return (
-    <PageShell>
-      <header className="studio-panel flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
-          {Icon && (
-            <span
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
-              aria-hidden="true"
-            >
-              <Icon size={22} weight="duotone" />
-            </span>
-          )}
+    <header className="tool-heading text-center">
+      <div className="tool-mark" aria-hidden="true">
+        <span>
+          <Icon size={27} weight="duotone" />
+        </span>
+      </div>
+      <h1 className="mt-4 text-[1.7rem] font-bold leading-tight tracking-[-0.045em] text-[var(--ink)] sm:text-4xl">
+        {title}
+      </h1>
+      {children}
+    </header>
+  );
+}
 
-          <div className="min-w-0">
-            <h1 className="text-lg font-semibold tracking-tight text-[var(--ink)] sm:text-xl">
-              {title}
-            </h1>
-            <p className="mt-0.5 max-w-3xl text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-              {description}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]">
-            {isHybrid ? (
-              <>
-                <PlugsConnected size={14} className="text-[var(--accent)]" aria-hidden="true" />
-                Via API interna
-              </>
-            ) : (
-              <>
-                <ShieldCheck size={14} className="text-[var(--accent)]" aria-hidden="true" />
-                100% no navegador
-              </>
-            )}
-          </span>
-
-          {tool && (
-            <kbd className="hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-1 font-mono text-[11px] text-[var(--ink-muted)] xl:inline-block">
-              Alt+{tool.shortcutNumber}
-            </kbd>
-          )}
-        </div>
-      </header>
-
+export function ToolPageLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const tool = tools.find((item) => item.path === pathname.replace(/\/$/, ''));
+  return (
+    <PageShell className="tool-page">
+      <ToolHeading icon={tool?.icon} title={tool?.title ?? 'Ferramentas'} />
       <ToolSandbox>{children}</ToolSandbox>
     </PageShell>
   );

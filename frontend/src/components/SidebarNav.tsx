@@ -1,11 +1,4 @@
-import {
-  MagnifyingGlass,
-  PushPin,
-  ShieldCheck,
-  SidebarSimple,
-  SquaresFour,
-  X,
-} from '@phosphor-icons/react';
+import { PushPin, SidebarSimple, SquaresFour, X } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TOOL_CATEGORIES, tools, type ToolDefinition } from '../config/tools';
@@ -33,6 +26,7 @@ function NavToolLink({
   return (
     <Link
       to={tool.path}
+      aria-label={tool.title}
       onClick={onNavigate}
       title={collapsed ? `${tool.title} (Alt+${tool.shortcutNumber})` : undefined}
       aria-current={active ? 'page' : undefined}
@@ -63,9 +57,6 @@ function NavToolLink({
       {!collapsed && (
         <>
           <span className="min-w-0 flex-1 truncate">{tool.title}</span>
-          <span className="hidden font-mono text-[10px] text-[var(--ink-muted)] opacity-0 transition-opacity group-hover:opacity-100 xl:inline">
-            {tool.shortcutNumber}
-          </span>
         </>
       )}
     </Link>
@@ -84,15 +75,13 @@ function SidebarContent({
   isMobile?: boolean;
 }) {
   const location = useLocation();
-  const { pinnedIds, openCommandPalette } = useWorkbenchPreferences();
+  const { pinnedIds } = useWorkbenchPreferences();
 
   const pinnedTools = pinnedIds
     .map((id) => tools.find((tool) => tool.id === id))
     .filter((tool): tool is ToolDefinition => Boolean(tool));
 
   const isHome = location.pathname === '/';
-  const localCount = tools.filter((tool) => tool.processing === 'local').length;
-  const hybridCount = tools.length - localCount;
 
   return (
     <div className="flex h-full flex-col">
@@ -134,34 +123,9 @@ function SidebarContent({
         )}
       </div>
 
-      <div className="px-3 pt-3">
-        <button
-          type="button"
-          onClick={() => {
-            onNavigate?.();
-            openCommandPalette();
-          }}
-          aria-label="Buscar ferramenta (Ctrl+K)"
-          title={collapsed ? 'Buscar ferramenta (Ctrl+K)' : undefined}
-          className={`focus-ring flex min-h-9 w-full cursor-pointer items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] ${
-            collapsed ? 'justify-center px-0' : 'justify-between gap-2 px-3'
-          }`}
-        >
-          <span className="inline-flex items-center gap-2 truncate">
-            <MagnifyingGlass size={15} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
-            {!collapsed && <span>Ir para...</span>}
-          </span>
-          {!collapsed && (
-            <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
-              Ctrl K
-            </kbd>
-          )}
-        </button>
-      </div>
-
       <nav
         aria-label="Ferramentas do sistema"
-        className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
+        className="flex-1 space-y-4 overflow-y-auto px-3 py-4"
       >
         <div className="space-y-1">
           <Link
@@ -196,8 +160,13 @@ function SidebarContent({
         {pinnedTools.length > 0 && (
           <div className="space-y-1">
             {!collapsed && (
-              <p className="flex items-center gap-1.5 px-2.5 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-                <PushPin size={11} weight="fill" className="text-[var(--accent)]" aria-hidden="true" />
+              <p className="flex items-center gap-1.5 px-2.5 pb-1 text-[11px] font-semibold tracking-wide text-[var(--ink-muted)]">
+                <PushPin
+                  size={11}
+                  weight="fill"
+                  className="text-[var(--accent)]"
+                  aria-hidden="true"
+                />
                 Fixadas
               </p>
             )}
@@ -218,7 +187,7 @@ function SidebarContent({
           return (
             <div key={category} className="space-y-1">
               {!collapsed ? (
-                <p className="px-2.5 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--ink-muted)]">
+                <p className="px-2.5 pb-1 text-[11px] font-semibold tracking-wide text-[var(--ink-muted)]">
                   {category}
                 </p>
               ) : (
@@ -238,8 +207,8 @@ function SidebarContent({
         })}
       </nav>
 
-      <div className="shrink-0 border-t border-[var(--border-subtle)] p-3">
-        {collapsed && !isMobile ? (
+      {collapsed && !isMobile && (
+        <div className="shrink-0 p-3">
           <button
             type="button"
             onClick={onToggleCollapse}
@@ -249,15 +218,8 @@ function SidebarContent({
           >
             <SidebarSimple size={17} aria-hidden="true" />
           </button>
-        ) : (
-          <div className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)]/70 px-2.5 py-2 text-[11px] text-[var(--ink-muted)]">
-            <ShieldCheck size={15} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
-            <span className="truncate font-mono">
-              {localCount} locais · {hybridCount} API
-            </span>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

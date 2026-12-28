@@ -1,11 +1,4 @@
-import {
-  CaretRight,
-  List,
-  MagnifyingGlass,
-  PlugsConnected,
-  PushPin,
-  ShieldCheck,
-} from '@phosphor-icons/react';
+import { CaretRight, List, MagnifyingGlass, PushPin } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
 import { tools } from '../config/tools';
 import { useWorkbenchPreferences } from '../hooks/useWorkbenchPreferences';
@@ -57,18 +50,17 @@ export function SiteHeader({ onOpenMobileNav }: SiteHeaderProps) {
                 >
                   Painel
                 </Link>
-                <CaretRight size={13} className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
-                <span className="text-[var(--ink-muted)]">{currentTool.category}</span>
-                <CaretRight size={13} className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
-                <span className="truncate font-semibold text-[var(--ink)]">{currentTool.title}</span>
+                <CaretRight
+                  size={13}
+                  className="shrink-0 text-[var(--ink-muted)]"
+                  aria-hidden="true"
+                />
+                <span className="truncate font-semibold text-[var(--ink)]">
+                  {currentTool.title}
+                </span>
               </>
             ) : (
-              <div className="flex items-center gap-2.5">
-                <span className="font-semibold text-[var(--ink)]">Painel de Ferramentas</span>
-                <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-                  {tools.length} utilitários
-                </span>
-              </div>
+              <span className="font-semibold">Painel</span>
             )}
           </nav>
         </div>
@@ -76,20 +68,6 @@ export function SiteHeader({ onOpenMobileNav }: SiteHeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           {currentTool && (
             <>
-              <span className="hidden items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-muted)] md:inline-flex">
-                {currentTool.processing === 'local' ? (
-                  <>
-                    <ShieldCheck size={14} className="text-[var(--accent)]" aria-hidden="true" />
-                    Execução local
-                  </>
-                ) : (
-                  <>
-                    <PlugsConnected size={14} className="text-[var(--accent)]" aria-hidden="true" />
-                    API interna
-                  </>
-                )}
-              </span>
-
               <button
                 type="button"
                 onClick={() => togglePin(currentTool.id)}
@@ -117,7 +95,7 @@ export function SiteHeader({ onOpenMobileNav }: SiteHeaderProps) {
             type="button"
             onClick={openCommandPalette}
             aria-label="Abrir busca rápida (Ctrl+K)"
-            className="focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)] active:scale-[0.98]"
+            className="focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)] active:scale-[0.98]"
           >
             <MagnifyingGlass size={15} className="text-[var(--accent)]" aria-hidden="true" />
             <span className="hidden sm:inline">Buscar</span>

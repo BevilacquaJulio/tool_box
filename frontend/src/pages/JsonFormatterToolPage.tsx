@@ -3,10 +3,7 @@ import { JsonFormatterTool } from '../features/json-formatter/components/JsonFor
 
 export function JsonFormatterToolPage() {
   return (
-    <ToolPageLayout
-      title="JSON Formatter"
-      description="Formate, minifique, valide, ordene chaves e converta estruturas entre JSON, YAML, XML e CSV com diagnóstico de linha e coluna."
-    >
+    <ToolPageLayout>
       <JsonFormatterTool />
     </ToolPageLayout>
   );

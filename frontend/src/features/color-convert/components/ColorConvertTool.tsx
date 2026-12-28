@@ -79,54 +79,30 @@ export function ColorConvertTool() {
 
   return (
     <div className="space-y-5">
-      <div
-        role="tablist"
-        aria-label="Modo do laboratório de cores"
-        className="studio-panel grid grid-cols-2 gap-1.5 p-1.5"
-      >
-        {(
-          [
-            {
-              value: 'color',
-              label: 'Cor, contraste e paletas',
-              description: 'HEX, RGB, HSL, HSV, CMYK e WCAG',
-            },
-            {
-              value: 'gradient',
-              label: 'Construtor de degradê',
-              description: 'Linear, radial e cônico com exportação CSS/Tailwind/PNG',
-            },
-          ] as const
-        ).map((item) => {
-          const isActive = mode === item.value;
-
-          return (
-            <button
-              key={item.value}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setMode(item.value)}
-              className={`focus-ring cursor-pointer rounded-xl px-4 py-2.5 text-left transition-colors duration-150 ${
-                isActive
-                  ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--ink)]'
-                  : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <span className="block text-xs font-semibold sm:text-sm">{item.label}</span>
-              <span className="mt-0.5 hidden text-xs text-[var(--ink-muted)] sm:block">
-                {item.description}
-              </span>
-            </button>
-          );
-        })}
+      <div role="group" aria-label="Modo do laboratório de cores" className="tool-tabs">
+        <button
+          type="button"
+          className="focus-ring"
+          aria-pressed={mode === 'color'}
+          onClick={() => setMode('color')}
+        >
+          Cores e paletas
+        </button>
+        <button
+          type="button"
+          className="focus-ring"
+          aria-pressed={mode === 'gradient'}
+          onClick={() => setMode('gradient')}
+        >
+          Degradês
+        </button>
       </div>
 
       {mode === 'gradient' ? (
         <GradientBuilder currentColor={color} />
       ) : (
         <div className={TOOL_GRID_CLASS}>
-          <StudioPanel title="Entrada e harmonia">
+          <StudioPanel title="Escolha uma cor">
             <div className="space-y-5">
               <div className="flex flex-col gap-3.5 sm:flex-row sm:items-start">
                 <label className="space-y-1.5 sm:w-28">
@@ -296,7 +272,7 @@ export function ColorConvertTool() {
 
           <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
             <StudioPanel
-              title="Formatos e simulação"
+              title="Formatos e prévia"
               badge={
                 <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink)]">
                   {formats.hex}
@@ -304,11 +280,7 @@ export function ColorConvertTool() {
               }
             >
               <div className="space-y-4">
-                <VisualStylePreview
-                  variant="solid"
-                  color={formats.rgba}
-                  hexLabel={formats.hex}
-                />
+                <VisualStylePreview variant="solid" color={formats.rgba} hexLabel={formats.hex} />
 
                 <div className="space-y-2">
                   <CopyColorRow label="HEX" value={formats.hex} />

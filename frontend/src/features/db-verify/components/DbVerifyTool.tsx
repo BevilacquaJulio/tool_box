@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Database, PlugsConnected } from '@phosphor-icons/react';
+import { PlugsConnected } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '../../../components/Button';
 import { Input } from '../../../components/Input';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel } from '../../../components/PageShell';
 import { PasswordInput } from '../../../components/PasswordInput';
 import { getErrorMessage } from '../../../lib/errors';
 import { useDbVerifyMutation } from '../hooks/useDbVerifyMutation';
@@ -67,16 +67,13 @@ export function DbVerifyTool() {
 
   return (
     <div className="space-y-5">
-      <StudioPanel
-        title="Credenciais de teste (MySQL / MariaDB)"
-        subtitle="Credenciais descartadas imediatamente após o diagnóstico"
-      >
+      <StudioPanel title="MySQL e MariaDB" className="mx-auto max-w-[48rem]">
         <form className="space-y-4" onSubmit={onSubmit} noValidate>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
-            <div className="xl:col-span-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            <div className="md:col-span-4">
               <Input
                 label="Host ou IP"
-                placeholder="db.exemplo.com ou 10.0.0.5"
+                placeholder="db.exemplo.com"
                 autoComplete="off"
                 spellCheck={false}
                 error={errors.host?.message}
@@ -84,7 +81,7 @@ export function DbVerifyTool() {
               />
             </div>
 
-            <div className="xl:col-span-2">
+            <div className="md:col-span-3">
               <Input
                 label="Porta"
                 placeholder="3306"
@@ -105,9 +102,9 @@ export function DbVerifyTool() {
               />
             </div>
 
-            <div className="xl:col-span-5">
+            <div className="md:col-span-5">
               <Input
-                label="Banco de dados (schema)"
+                label="Banco de dados"
                 placeholder="app_production"
                 autoComplete="off"
                 spellCheck={false}
@@ -116,7 +113,7 @@ export function DbVerifyTool() {
               />
             </div>
 
-            <div className="xl:col-span-4">
+            <div className="md:col-span-4">
               <Input
                 label="Usuário"
                 placeholder="app_user"
@@ -127,7 +124,7 @@ export function DbVerifyTool() {
               />
             </div>
 
-            <div className="xl:col-span-5">
+            <div className="md:col-span-5">
               <PasswordInput
                 label="Senha"
                 placeholder="Opcional"
@@ -136,7 +133,7 @@ export function DbVerifyTool() {
               />
             </div>
 
-            <div className="flex items-end xl:col-span-3">
+            <div className="flex items-end md:col-span-3">
               <Button type="submit" loading={mutation.isPending} fullWidth>
                 <PlugsConnected size={16} aria-hidden="true" />
                 Testar conexão
@@ -150,19 +147,11 @@ export function DbVerifyTool() {
         </form>
       </StudioPanel>
 
-      <div ref={resultRef}>
-        {mutation.data ? (
+      {mutation.data && (
+        <div ref={resultRef} className="tool-result">
           <DbVerifyResultPanel result={mutation.data} />
-        ) : (
-          <StudioPanel title="Relatório de diagnóstico">
-            <StudioEmptyState
-              icon={Database}
-              title="Nenhuma verificação executada"
-              description="Preencha host, porta, banco e usuário para validar conectividade TCP, TLS, ping, schema, privilégios e escrita temporária."
-            />
-          </StudioPanel>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

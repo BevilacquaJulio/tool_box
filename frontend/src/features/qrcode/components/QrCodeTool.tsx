@@ -6,7 +6,7 @@ import { AnimatedSelect } from '../../../components/AnimatedSelect';
 import { Button } from '../../../components/Button';
 import { CopyField } from '../../../components/CopyField';
 import { Input, Textarea } from '../../../components/Input';
-import { StudioAlert, StudioEmptyState, StudioPanel } from '../../../components/PageShell';
+import { StudioAlert, StudioPanel, ToolResult } from '../../../components/PageShell';
 import { PasswordInput } from '../../../components/PasswordInput';
 import { TOOL_GRID_CLASS } from '../../../layout/content';
 import { getErrorMessage } from '../../../lib/errors';
@@ -265,8 +265,8 @@ export function QrCodeTool() {
   }
 
   return (
-    <div className={TOOL_GRID_CLASS}>
-      <StudioPanel title="Configuração do código">
+    <div className={hasResults ? TOOL_GRID_CLASS : 'tool-input'}>
+      <StudioPanel>
         <form className="space-y-5" onSubmit={handleSubmit(onGenerate)}>
           <div className="space-y-2">
             <span className="block text-xs font-medium text-[var(--ink-secondary)]">
@@ -294,16 +294,13 @@ export function QrCodeTool() {
                           field.onChange(type.value);
                           generateMutation.reset();
                         }}
-                        className={`focus-ring cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${
+                        className={`focus-ring cursor-pointer rounded-xl border px-2 py-3 text-center transition-colors duration-150 ${
                           isActive
                             ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--ink)]'
                             : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                         }`}
                       >
                         <span className="block text-xs font-semibold">{type.label}</span>
-                        <span className="mt-0.5 block truncate text-[11px] text-[var(--ink-muted)]">
-                          {type.description}
-                        </span>
                       </button>
                     );
                   })}
@@ -315,7 +312,6 @@ export function QrCodeTool() {
           {contentType === 'text' && (
             <Textarea
               label="Texto"
-              hint="Qualquer conteúdo textual será codificado diretamente no QR Code."
               placeholder="Digite ou cole o texto..."
               mono={false}
               error={errors.text?.message}
@@ -326,7 +322,6 @@ export function QrCodeTool() {
           {contentType === 'url' && (
             <Input
               label="URL de destino"
-              hint="Links web, deep links ou endereços internos."
               placeholder="https://exemplo.com"
               error={errors.url?.message}
               spellCheck={false}
@@ -507,10 +502,10 @@ export function QrCodeTool() {
               control={control}
               render={({ field }) => (
                 <AnimatedSelect
-                  label="Correção de erro (ECC)"
+                  label="Correção de erros"
                   options={QR_ERROR_CORRECTION_LEVELS.map((level) => ({
                     value: level.value,
-                    label: `${level.label}: ${level.description}`,
+                    label: `${level.label} · ${level.description}`,
                   }))}
                   value={field.value}
                   onChange={field.onChange}
@@ -527,9 +522,9 @@ export function QrCodeTool() {
         </form>
       </StudioPanel>
 
-      <div className="lg:sticky lg:top-[calc(var(--topbar-height)+1.25rem)] lg:self-start">
-        <StudioPanel
-          title="Pré-visualização e exportação"
+      {hasResults && (
+        <ToolResult
+          title="Seu QR Code"
           badge={
             result ? (
               <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
@@ -539,14 +534,6 @@ export function QrCodeTool() {
           }
         >
           <div className="space-y-4">
-            {!hasResults && (
-              <StudioEmptyState
-                icon={QrCode}
-                title="Sem QR Code gerado"
-                description="Preencha os dados ao lado e clique em gerar para pré-visualizar e baixar em PNG ou SVG."
-              />
-            )}
-
             {activeError && <StudioAlert variant="error">{activeError}</StudioAlert>}
 
             {result && (
@@ -580,12 +567,12 @@ export function QrCodeTool() {
                   </Button>
                 </div>
 
-                <CopyField label="Payload codificado" value={result.payload} />
+                <CopyField label="Conteúdo do QR Code" value={result.payload} />
               </div>
             )}
           </div>
-        </StudioPanel>
-      </div>
+        </ToolResult>
+      )}
     </div>
   );
 }

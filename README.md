@@ -1,6 +1,6 @@
 # Toolbox
 
-Console de ferramentas técnicas em `toolbox.bevilabs.com.br`. A maior parte dos utilitários roda **100% no navegador** (senhas, hashes e arquivos não saem da sua máquina); a API interna em NestJS atende a verificação de banco de dados e o extrator de mídia por URL.
+Console de ferramentas técnicas em `toolbox.bevilabs.com.br`. A maior parte dos utilitários roda **100% no navegador** (senhas, hashes e arquivos não saem da sua máquina); a API interna em NestJS atende a verificação de banco de dados.
 
 ## Ferramentas
 
@@ -10,7 +10,6 @@ Console de ferramentas técnicas em `toolbox.bevilabs.com.br`. A maior parte dos
 - **Comparador de textos:** diff lado a lado com realce por caractere e exportação.
 - **Verificação de banco (MySQL/MariaDB):** diagnóstico via API interna de TCP, autenticação, TLS, ping, schema, privilégios e escrita temporária.
 - **Conversor de arquivos:** converte imagens (PNG, JPG, WebP, AVIF, BMP, GIF, SVG, HEIC/HEIF e RAW) e documentos/planilhas (PDF, DOCX, ODT, RTF, TXT, Markdown, HTML, XLSX/XLS/ODS, CSV/TSV, JSON e XML) localmente com detecção automática de formato e drag-and-drop.
-- **Extrator de mídia:** analisa links públicos de YouTube, Instagram, TikTok e arquivos diretos via API interna (`yt-dlp` + `ffmpeg` opcional para MP3 e fallback oEmbed), permitindo baixar vídeo completo ou **somente áudio** (MP3/M4A) por streaming com token assinado e proteção SSRF.
 - **QR Code:** geração local em PNG ou SVG para URL, texto, Wi-Fi, Pix, vCard, e-mail e telefone.
 - **Laboratório de cores:** conversão entre HEX, RGB, HSL, HSV e CMYK, paletas, contraste WCAG e degradês CSS/Tailwind.
 
@@ -18,7 +17,7 @@ Console de ferramentas técnicas em `toolbox.bevilabs.com.br`. A maior parte dos
 
 ```text
 toolbox/
-├── backend/          # API NestJS (/api): health, db-verify e media-extract
+├── backend/          # API NestJS (/api): health e db-verify
 ├── frontend/         # SPA React + Vite + Tailwind CSS v4 + TanStack Query
 ├── deploy/           # Docker Compose e templates de ambiente para produção (VPS)
 ├── docs/rules/       # Diretrizes técnicas de referência (NestJS e Docker Compose)
@@ -31,7 +30,7 @@ toolbox/
 ## Stack
 
 - **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, TanStack Query, React Hook Form + Zod, Phosphor Icons.
-- **Backend:** NestJS 11 (`/api`), Zod (`nestjs-zod`), `mysql2`, Pino, `yt-dlp` (binário nativo). Protegido por `x-internal-api-key` injetada pelo proxy (Vite em dev, Nginx em produção).
+- **Backend:** NestJS 11 (`/api`), Zod (`nestjs-zod`), `mysql2`, Pino. Protegido por `x-internal-api-key` injetada pelo proxy (Vite em dev, Nginx em produção).
 
 ## Rodar localmente
 
@@ -42,7 +41,9 @@ npm --prefix frontend ci
 npm run dev                 # API (:3000) + Web (:5173); ou dev:api / dev:web separados
 ```
 
-No Windows, `iniciar-dev.bat` faz o mesmo com duplo clique. Antes, crie `backend/.env` e `frontend/.env` a partir dos `.env.example` de cada pasta (`INTERNAL_API_KEY` igual nos dois, mínimo 32 caracteres). Para habilitar downloads de YouTube/Instagram/TikTok localmente, mantenha `yt-dlp` disponível no `PATH` (ou configure `YTDLP_BINARY_PATH` no `backend/.env`); em servidores onde o YouTube exigir verificação anti-bot, configure `YTDLP_COOKIES_PATH` apontando para um arquivo `cookies.txt` em formato Netscape fora do Git.
+No Windows, `iniciar-dev.bat` faz o mesmo com duplo clique. Antes, crie `backend/.env` e `frontend/.env` a partir dos `.env.example` de cada pasta (`INTERNAL_API_KEY` igual nos dois, mínimo 32 caracteres).
+
+Para conferir a versão compilada em [127.0.0.1:4187](http://127.0.0.1:4187), execute `npm run preview` na raiz. O comando compila a aplicação e inicia API e web juntas. Encerre `npm run dev` antes, pois ambos os modos usam a porta 3000. A prévia isolada do frontend exige uma API já em execução para verificar bancos.
 
 ## Testes e build
 

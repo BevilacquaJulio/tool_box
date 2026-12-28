@@ -101,7 +101,7 @@ export function GradientBuilder({ currentColor }: GradientBuilderProps) {
   return (
     <div className={TOOL_GRID_CLASS}>
       <StudioPanel
-        title="Paradas e geometria"
+        title="Cores e direção"
         actions={
           <Button type="button" variant="ghost" size="sm" onClick={addStop}>
             <Plus size={13} aria-hidden="true" />

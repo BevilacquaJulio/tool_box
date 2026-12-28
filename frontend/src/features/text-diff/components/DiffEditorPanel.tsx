@@ -27,7 +27,7 @@ export function DiffEditorPanel({
     <div className="studio-panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink-secondary)]">
+          <span className="text-sm font-semibold text-[var(--ink)]">
             {title}
           </span>
           {badge && (
@@ -72,9 +72,10 @@ export function DiffEditorPanel({
       )}
 
       <textarea
+        aria-label={title}
         spellCheck={false}
         value={value}
-        className={`min-h-64 w-full resize-y border-0 bg-[var(--bg-subtle)]/55 px-4 py-3 font-mono text-xs leading-6 text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-muted)]/65 focus:bg-[var(--bg-panel)] sm:text-[13px] ${className}`}
+        className={`min-h-48 sm:min-h-64 w-full resize-y border-0 bg-[var(--bg-subtle)]/55 px-4 py-3 font-mono text-xs leading-6 text-[var(--ink)] outline-none transition-colors placeholder:text-[var(--ink-muted)]/65 focus:bg-[var(--bg-panel)] sm:text-[13px] ${className}`}
         {...props}
       />
     </div>

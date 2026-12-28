@@ -81,10 +81,10 @@ export const QR_ERROR_CORRECTION_LEVELS: Array<{
   label: string;
   description: string;
 }> = [
-  { value: 'L', label: 'Baixo (L)', description: '~7% de recuperação' },
-  { value: 'M', label: 'Médio (M)', description: '~15% de recuperação' },
-  { value: 'Q', label: 'Quartil (Q)', description: '~25% de recuperação' },
-  { value: 'H', label: 'Alto (H)', description: '~30% de recuperação' },
+  { value: 'L', label: 'Baixo (L)', description: '~7%' },
+  { value: 'M', label: 'Médio (M)', description: '~15%' },
+  { value: 'Q', label: 'Quartil (Q)', description: '~25%' },
+  { value: 'H', label: 'Alto (H)', description: '~30%' },
 ];
 
 export const QR_SIZE_OPTIONS = [256, 384, 512, 768, 1024] as const;

@@ -2,7 +2,6 @@ import {
   BracketsCurly,
   Database,
   Files,
-  FilmStrip,
   GitDiff,
   Hash,
   Key,
@@ -41,7 +40,7 @@ export const tools: ToolDefinition[] = [
     title: 'Hash de senha',
     description:
       'Identifique bcrypt, Argon2, scrypt e outros formatos. Gere um novo hash com o mesmo algoritmo e os mesmos parâmetros.',
-    shortDescription: 'Identifica algoritmo e gera hash compatível com o original.',
+    shortDescription: 'Identifique um hash e gere outro compatível.',
     path: '/hash',
     icon: Hash,
     available: true,
@@ -56,7 +55,7 @@ export const tools: ToolDefinition[] = [
     title: 'Gerador de JWT',
     description:
       'Gere tokens JWT com segredo e claims aleatórios. Escolha o nível HMAC adequado para cada teste.',
-    shortDescription: 'Gera tokens e segredos HMAC para testes de autenticação.',
+    shortDescription: 'Crie tokens e segredos para seus testes.',
     path: '/jwt',
     icon: Key,
     available: true,
@@ -71,7 +70,7 @@ export const tools: ToolDefinition[] = [
     title: 'JSON Formatter',
     description:
       'Formate, minifique, valide e converta JSON, YAML, XML e CSV com indicação precisa de linha e coluna.',
-    shortDescription: 'Formata, valida, ordena chaves e converte JSON, YAML, XML e CSV.',
+    shortDescription: 'Formate e converta JSON, YAML, XML e CSV.',
     path: '/json',
     icon: BracketsCurly,
     available: true,
@@ -86,7 +85,7 @@ export const tools: ToolDefinition[] = [
     title: 'Comparador de textos',
     description:
       'Compare textos e códigos lado a lado, destaque diferenças por caractere e exporte em HTML ou patch.',
-    shortDescription: 'Diff lado a lado com realce por caractere e exportação.',
+    shortDescription: 'Veja as diferenças entre dois textos.',
     path: '/diff',
     icon: GitDiff,
     available: true,
@@ -101,7 +100,7 @@ export const tools: ToolDefinition[] = [
     title: 'Verificação de banco',
     description:
       'Teste host, banco, usuário e senha MySQL/MariaDB com diagnóstico de TCP, TLS, schema, privilégios e escrita temporária.',
-    shortDescription: 'Diagnóstico MySQL/MariaDB de conexão, TLS e privilégios via API interna.',
+    shortDescription: 'Teste conexões MySQL e MariaDB.',
     path: '/db-verify',
     icon: Database,
     available: true,
@@ -116,7 +115,7 @@ export const tools: ToolDefinition[] = [
     title: 'Conversor de arquivos',
     description:
       'Converta imagens (PNG, WebP, AVIF, HEIC, RAW) e documentos (PDF, DOCX, XLSX, CSV, Markdown, HTML) direto no navegador.',
-    shortDescription: 'Converte imagens, documentos e planilhas localmente em lote ou individual.',
+    shortDescription: 'Converta imagens, documentos e planilhas.',
     path: '/converter',
     icon: Files,
     available: true,
@@ -127,26 +126,11 @@ export const tools: ToolDefinition[] = [
     shortcutNumber: 6,
   },
   {
-    id: 'media-extract',
-    title: 'Extrator de mídia',
-    description:
-      'Analise links públicos do YouTube, Instagram, TikTok e arquivos diretos para inspecionar metadados e baixar com segurança via API interna.',
-    shortDescription: 'Extrai metadados e baixa vídeos, áudios ou imagens públicas por URL.',
-    path: '/media-extract',
-    icon: FilmStrip,
-    available: true,
-    tags: ['youtube', 'instagram', 'tiktok', 'video', 'mp4', 'audio', 'mp3', 'download', 'url'],
-    category: 'Arquivos',
-    processing: 'hybrid',
-    featured: true,
-    shortcutNumber: 7,
-  },
-  {
     id: 'qrcode',
     title: 'QR Code',
     description:
       'Gere QR Codes para URL, texto, Wi-Fi, Pix, vCard, e-mail e telefone. Exporte em PNG ou SVG localmente.',
-    shortDescription: 'QR Code para URL, Pix, Wi-Fi, vCard e mais em PNG ou SVG.',
+    shortDescription: 'Crie códigos para links, Pix, Wi-Fi e mais.',
     path: '/qrcode',
     icon: QrCode,
     available: true,
@@ -154,14 +138,14 @@ export const tools: ToolDefinition[] = [
     category: 'Criação',
     processing: 'local',
     featured: true,
-    shortcutNumber: 8,
+    shortcutNumber: 7,
   },
   {
     id: 'colors',
     title: 'Laboratório de cores',
     description:
       'Converta HEX, RGB, HSL, HSV e CMYK. Monte paletas, valide contraste WCAG e construa degradês CSS e Tailwind.',
-    shortDescription: 'Converte formatos, valida contraste WCAG e gera paletas e degradês.',
+    shortDescription: 'Explore paletas, contrastes e degradês.',
     path: '/colors',
     icon: Palette,
     available: true,
@@ -169,6 +153,6 @@ export const tools: ToolDefinition[] = [
     category: 'Criação',
     processing: 'local',
     featured: true,
-    shortcutNumber: 9,
+    shortcutNumber: 8,
   },
 ];
